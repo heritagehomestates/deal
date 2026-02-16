@@ -1,0 +1,9 @@
+{
+  "name": "deal-gates-app",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node ./tests.js",
+    "serve": "node ./server.js"
+  }
+}

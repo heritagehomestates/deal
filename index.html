@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Deal Gates</title>
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#111827" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-row">
+      <h1>Deal Gates</h1>
+      <label class="toggle">
+        <input id="partnerModeToggle" type="checkbox" checked />
+        <span>Partner Mode</span>
+      </label>
+    </div>
+    <p class="sub">Enter Purchase + ARV. Run gates. Save. Compare.</p>
+  </header>
+
+  <main class="container">
+    <section class="card" id="dealFormCard">
+      <h2>New Deal</h2>
+
+      <div class="grid">
+        <label class="field">
+          <span>Purchase Price</span>
+          <input id="purchasePrice" inputmode="decimal" placeholder="1050000" />
+        </label>
+        <label class="field">
+          <span>ARV</span>
+          <input id="arv" inputmode="decimal" placeholder="1500000" />
+        </label>
+        <label class="field">
+          <span>Holding Months</span>
+          <select id="holdingMonths">
+            <option>3</option>
+            <option>4</option>
+            <option>6</option>
+            <option selected>7</option>
+            <option>9</option>
+            <option>12</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Sqft (optional)</span>
+          <input id="sqft" inputmode="numeric" placeholder="2330" />
+        </label>
+      </div>
+
+      <div class="grid">
+        <label class="field">
+          <span>Gate 1: ARV Confidence</span>
+          <select id="arvConfidence">
+            <option value="high">High</option>
+            <option value="medium">Medium</option>
+            <option value="low">Low</option>
+          </select>
+        </label>
+
+        <label class="field" id="refreshLevelField">
+          <span>Refresh Level</span>
+          <select id="refreshLevel">
+            <option value="entry">Entry Cosmetic</option>
+            <option value="mid" selected>Mid Tier</option>
+            <option value="high">High End</option>
+          </select>
+        </label>
+
+        <label class="field" id="renoAdditionalField">
+          <span>Additional Reno Scope</span>
+          <select id="renoScopeAdditional">
+            <option value="100000">$100k</option>
+            <option value="150000">$150k</option>
+            <option value="200000" selected>$200k</option>
+            <option value="250000">$250k</option>
+            <option value="300000">$300k</option>
+            <option value="400000">$400k</option>
+          </select>
+        </label>
+
+        <label class="field" id="notesField">
+          <span>Notes (optional)</span>
+          <textarea id="notes" maxlength="280" placeholder="280 chars max"></textarea>
+        </label>
+      </div>
+
+      <h3>Gate 3: Structural & Systems</h3>
+      <div class="grid">
+        <label class="field"><span>Foundation</span><select id="risk_foundation"><option>A</option><option>B</option><option>C</option></select></label>
+        <label class="field"><span>Water/Drainage</span><select id="risk_waterDrainage"><option>A</option><option>B</option><option>C</option></select></label>
+        <label class="field"><span>Roof</span><select id="risk_roof"><option>A</option><option>B</option><option>C</option></select></label>
+        <label class="field"><span>Electrical</span><select id="risk_electrical"><option>A</option><option>B</option><option>C</option></select></label>
+        <label class="field"><span>HVAC</span><select id="risk_hvac"><option>A</option><option>B</option><option>C</option></select></label>
+        <label class="field"><span>Sewer/Plumbing</span><select id="risk_sewerPlumbing"><option>A</option><option>B</option><option>C</option></select></label>
+        <label class="field"><span>Unpermitted Structural</span><select id="risk_unpermittedStructural"><option>A</option><option>B</option><option>C</option></select></label>
+      </div>
+
+      <h3>Gate 4: Value Levers</h3>
+      <div class="grid">
+        <label class="toggle"><input id="lever_bedBathChange" type="checkbox" /> <span>Bed/Bath change</span></label>
+        <label class="toggle"><input id="lever_layoutNormalization" type="checkbox" /> <span>Layout normalization</span></label>
+        <label class="toggle"><input id="lever_addLegalSqft" type="checkbox" /> <span>Add legal sqft</span></label>
+        <label class="toggle"><input id="lever_unitReconfiguration" type="checkbox" /> <span>Unit reconfiguration</span></label>
+        <label class="toggle"><input id="lever_aduJadu" type="checkbox" /> <span>ADU/JADU</span></label>
+        <label class="toggle"><input id="lever_lotOptionality" type="checkbox" /> <span>Lot/zoning optionality</span></label>
+      </div>
+
+      <h3>Gate 5: Regulatory & Reports</h3>
+      <div class="grid">
+        <label class="field"><span>Zoning/Use</span><select id="reg_zoningUse"><option>Clean</option><option>Manageable</option><option>Toxic</option></select></label>
+        <label class="field"><span>Permits</span><select id="reg_permits"><option>Clean</option><option>Manageable</option><option>Toxic</option></select></label>
+        <label class="field"><span>Disclosures</span><select id="reg_disclosures"><option>Clean</option><option>Manageable</option><option>Toxic</option></select></label>
+        <label class="field"><span>Reports</span><select id="reg_reports"><option>Clean</option><option>Manageable</option><option>Toxic</option></select></label>
+        <label class="field"><span>Flood/Fire/HOA</span><select id="reg_floodFireHoa"><option>Clean</option><option>Manageable</option><option>Toxic</option></select></label>
+      </div>
+
+      <h3>Gate 6: Execution Complexity</h3>
+      <div class="grid">
+        <label class="field"><span>Trade count</span><select id="cx_tradeCount"><option>Low</option><option>Medium</option><option>High</option></select></label>
+        <label class="field"><span>Sequencing</span><select id="cx_sequencing"><option>Low</option><option>Medium</option><option>High</option></select></label>
+        <label class="field"><span>City interaction</span><select id="cx_cityInteraction"><option>Low</option><option>Medium</option><option>High</option></select></label>
+        <label class="field"><span>Timeline sensitivity</span><select id="cx_timelineSensitivity"><option>Low</option><option>Medium</option><option>High</option></select></label>
+      </div>
+
+      <h3>Gate 7: Capital Efficiency</h3>
+      <div class="grid">
+        <label class="field"><span>Vs other deals</span><select id="cap_vsOtherDeals"><option>Better</option><option selected>Unknown</option><option>Worse</option></select></label>
+        <label class="field"><span>Vs smaller/faster</span><select id="cap_vsSmallerFaster"><option>Better</option><option selected>Unknown</option><option>Worse</option></select></label>
+        <label class="field"><span>Vs waiting</span><select id="cap_vsWaiting"><option>Better</option><option selected>Unknown</option><option>Worse</option></select></label>
+      </div>
+
+      <details class="card" id="advancedSettings">
+        <summary>Advanced Settings (Admin Mode)</summary>
+        <div class="grid">
+          <label class="field"><span>Friction %</span><input id="frictionPercent" inputmode="decimal" placeholder="0.10" /></label>
+          <label class="field"><span>Interest (annual)</span><input id="interestRateAnnual" inputmode="decimal" placeholder="0.11" /></label>
+          <label class="field"><span>Points %</span><input id="pointsPercent" inputmode="decimal" placeholder="0.02" /></label>
+          <label class="field"><span>LTV Purchase</span><input id="ltvPurchase" inputmode="decimal" placeholder="0.80" /></label>
+          <label class="field"><span>Closing Costs</span><input id="closingCosts" inputmode="decimal" placeholder="25000" /></label>
+          <label class="field"><span>Carry Other / mo</span><input id="carryOtherMonthly" inputmode="decimal" placeholder="5000" /></label>
+          <label class="field"><span>Table Stakes Flat</span><input id="tableStakesFlat" inputmode="decimal" placeholder="100000" /></label>
+          <label class="field"><span>Base Table Stakes</span><input id="baseTableStakes" inputmode="decimal" placeholder="50000" /></label>
+          <label class="field"><span>Refresh Rate $/sqft</span><input id="refreshRatePerSqft" inputmode="decimal" placeholder="35" /></label>
+          <label class="field"><span>Reno Scope Additional</span><input id="renoScopeAdditionalAdmin" inputmode="decimal" placeholder="200000" /></label>
+        </div>
+      </details>
+
+      <div class="actions">
+        <button id="runBtn" class="primary">Run Gates</button>
+        <button id="saveBtn" class="secondary" disabled>Save Deal</button>
+      </div>
+
+      <div id="formError" class="error" role="alert" aria-live="polite"></div>
+    </section>
+
+    <section class="card" id="resultsCard" hidden>
+      <div class="results-header">
+        <h2>Results</h2>
+        <span id="modeBadge" class="badge">Partner Mode</span>
+      </div>
+
+      <div id="finalDecision" class="decision"></div>
+
+      <div class="calc-grid" id="calcGrid"></div>
+
+      <div class="card" id="overrideCard" hidden>
+        <h3>Override (Admin Mode)</h3>
+        <div class="grid">
+          <label class="field">
+            <span>Override Decision</span>
+            <select id="overrideDecision">
+              <option value="">No override</option>
+              <option value="KILL">KILL</option>
+              <option value="PASS">PASS</option>
+              <option value="ADVANCE">ADVANCE</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Override Reason (required if overriding)</span>
+            <textarea id="overrideReason" maxlength="280"></textarea>
+          </label>
+        </div>
+        <button id="applyOverrideBtn" class="secondary">Apply Override</button>
+        <div id="overrideError" class="error" role="alert" aria-live="polite"></div>
+      </div>
+
+      <h3>Gates</h3>
+      <div id="gates"></div>
+
+      <div class="actions">
+        <button id="copySummaryBtn" class="secondary">Copy Summary</button>
+      </div>
+    </section>
+
+    <section class="card" id="savedCard">
+      <h2>Saved Deals</h2>
+      <div class="grid">
+        <label class="field">
+          <span>Filter</span>
+          <select id="filterDecision">
+            <option value="ALL" selected>All</option>
+            <option value="KILL">KILL</option>
+            <option value="PASS">PASS</option>
+            <option value="ADVANCE">ADVANCE</option>
+          </select>
+        </label>
+        <button id="clearAllBtn" class="danger">Clear All</button>
+      </div>
+      <div id="savedList" class="saved-list"></div>
+    </section>
+  </main>
+
+  <script type="module" src="./app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js'));
+    }
+  </script>
+</body>
+</html>
